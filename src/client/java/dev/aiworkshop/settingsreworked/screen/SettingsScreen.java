@@ -494,7 +494,9 @@ public class SettingsScreen extends Screen {
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics) {
-		extractBackground(graphics);
+		// No extractBackground here: Screen.extractRenderStateWithTooltipAndSubtitles
+		// already drew (and blurred) the background before calling this. Calling it
+		// again crashes with "Can only blur once per frame" in 26.4.1.
 		// Panel + sidebar.
 		graphics.fill(panelX, panelY, panelX + panelW, panelY + panelH, Theme.PANEL);
 		graphics.outline(panelX, panelY, panelW, panelH, Theme.PANEL_BORDER);

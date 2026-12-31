@@ -7,7 +7,7 @@ Built with AI by [AI Workshop](https://modrinth.com/organization/ai-workshop).
 We make mods, plugins and packs with AI to prove a point: AI code is not the
 problem, bad prompts are.
 
-## Features (0.0.2)
+## Features (0.0.3)
 
 - Sidebar categories: General, Video, Audio, Controls, Keybinds, Accessibility
 - Live search across every setting and keybind
