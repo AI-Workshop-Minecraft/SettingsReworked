@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "settingsreworked",
+	"version": "${version}",
+	"name": "Settings Reworked",
+	"description": "A cleaner, prettier settings menu for Minecraft. Search any setting, spot keybind conflicts instantly, and tweak everything from one modern screen.",
+	"authors": ["AI Workshop"],
+	"contact": { "homepage": "https://modrinth.com/organization/ai-workshop" },
+	"license": "MIT",
+	"icon": "assets/settingsreworked/icon.png",
+	"environment": "client",
+	"entrypoints": { "client": ["dev.aiworkshop.settingsreworked.SettingsReworkedClient"] },
+	"mixins": [{ "config": "settingsreworked.client.mixins.json", "environment": "client" }],
+	"depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*" }
+}
