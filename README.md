@@ -5,7 +5,7 @@ keybind conflicts instantly, and tweak everything from one modern screen.
 
 Built with AI by [AI Workshop](https://modrinth.com/organization/ai-workshop).
 We make mods, plugins and packs with AI to prove a point: AI code is not the
-problem, bad prompts are. No AI runs inside the game.
+problem, bad prompts are.
 
 ## Features (0.0.1)
 

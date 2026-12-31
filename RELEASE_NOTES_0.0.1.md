@@ -1,7 +1,7 @@
 # Settings Reworked 0.0.1
 
 First release. A cleaner, prettier settings menu for Minecraft, built with
-AI by AI Workshop. No AI runs inside the game.
+AI by AI Workshop.
 
 ## What's in
 
