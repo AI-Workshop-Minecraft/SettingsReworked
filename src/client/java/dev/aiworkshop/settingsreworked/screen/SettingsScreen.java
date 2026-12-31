@@ -13,6 +13,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
+import java.util.function.DoubleSupplier;
+import java.util.function.IntSupplier;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.OptionInstance;
@@ -94,14 +96,20 @@ public class SettingsScreen extends Screen {
 
 	private void buildRows() {
 		// General
-		slider(Category.GENERAL, "Field of view", 30, 110, 1, options.fov().get(),
+		slider(Category.GENERAL, "Field of view", 30, 110, 1, () -> options.fov().get(),
 				v -> String.valueOf(v.intValue()), v -> set(options.fov(), v.intValue()));
+		// Dropdown index IS the vanilla guiScale value: Auto=0, 1=1,
+		// 2=2, 3=3, 4=4. Display reads options.guiScale() live via the
+		// supplier; selecting writes that exact value and lets vanilla
+		// resizeGui() apply it (calculateScale(option), so Auto and
+		// too-large scales clamp the same way vanilla does). Do NOT call
+		// window.setGuiScale(index) directly: for Auto that is
+		// setGuiScale(0), a division by zero in the scaled-size math.
 		dropdown(Category.GENERAL, "GUI scale",
 				List.of("Auto", "1", "2", "3", "4"),
-				clamp(options.guiScale().get(), 0, 4),
+				() -> clamp(options.guiScale().get(), 0, 4),
 				index -> {
 					set(options.guiScale(), index);
-					minecraft.getWindow().setGuiScale(index);
 					// Re-init at the new scaled size so the layout adapts
 					// instead of staying at the old size or vanishing.
 					minecraft.resizeGui();
@@ -118,14 +126,14 @@ public class SettingsScreen extends Screen {
 		toggle(Category.GENERAL, "Pause on lost focus", null, null); // replaced below
 
 		// Video
-		slider(Category.VIDEO, "Render distance", 2, 32, 1, options.renderDistance().get(),
+		slider(Category.VIDEO, "Render distance", 2, 32, 1, () -> options.renderDistance().get(),
 				v -> v.intValue() + " chunks", v -> set(options.renderDistance(), v.intValue()));
-		slider(Category.VIDEO, "Simulation distance", 5, 32, 1, options.simulationDistance().get(),
+		slider(Category.VIDEO, "Simulation distance", 5, 32, 1, () -> options.simulationDistance().get(),
 				v -> v.intValue() + " chunks", v -> set(options.simulationDistance(), v.intValue()));
-		slider(Category.VIDEO, "Max FPS", 10, 260, 10, options.framerateLimit().get(),
+		slider(Category.VIDEO, "Max FPS", 10, 260, 10, () -> options.framerateLimit().get(),
 				v -> v.intValue() >= 260 ? "Unlimited" : String.valueOf(v.intValue()),
 				v -> set(options.framerateLimit(), v.intValue()));
-		slider(Category.VIDEO, "Brightness", 0, 100, 1, options.gamma().get() * 100,
+		slider(Category.VIDEO, "Brightness", 0, 100, 1, () -> options.gamma().get() * 100,
 				v -> v.intValue() + "%", v -> set(options.gamma(), v / 100.0));
 		toggle(Category.VIDEO, "VSync", options.enableVsync(), v -> set(options.enableVsync(), v));
 		toggle(Category.VIDEO, "Entity shadows", options.entityShadows(),
@@ -137,14 +145,14 @@ public class SettingsScreen extends Screen {
 		enumDropdown(Category.VIDEO, "Clouds", options.cloudStatus(),
 				net.minecraft.client.CloudStatus.values(),
 				v -> v.caption().getString());
-		slider(Category.VIDEO, "Biome blend", 0, 7, 1, options.biomeBlendRadius().get(),
+		slider(Category.VIDEO, "Biome blend", 0, 7, 1, () -> options.biomeBlendRadius().get(),
 				v -> v.intValue() + "x" + v.intValue(),
 				v -> set(options.biomeBlendRadius(), v.intValue()));
 		slider(Category.VIDEO, "Entity distance", 50, 500, 25,
-				options.entityDistanceScaling().get() * 100,
+				() -> options.entityDistanceScaling().get() * 100,
 				v -> v.intValue() + "%", v -> set(options.entityDistanceScaling(), v / 100.0));
 		slider(Category.VIDEO, "Menu background blur", 0, 10, 1,
-				options.menuBackgroundBlurriness().get(),
+				() -> options.menuBackgroundBlurriness().get(),
 				v -> String.valueOf(v.intValue()),
 				v -> set(options.menuBackgroundBlurriness(), v.intValue()));
 
@@ -152,7 +160,7 @@ public class SettingsScreen extends Screen {
 		for (SoundSource source : SoundSource.values()) {
 			String label = prettySoundSource(source);
 			slider(Category.AUDIO, label, 0, 100, 1,
-					options.getSoundSourceOptionInstance(source).get() * 100,
+					() -> options.getSoundSourceOptionInstance(source).get() * 100,
 					v -> v.intValue() + "%",
 					v -> set(options.getSoundSourceOptionInstance(source), v / 100.0));
 		}
@@ -160,10 +168,10 @@ public class SettingsScreen extends Screen {
 				v -> set(options.showSubtitles(), v));
 
 		// Controls
-		slider(Category.CONTROLS, "Mouse sensitivity", 0, 200, 1, options.sensitivity().get() * 200,
+		slider(Category.CONTROLS, "Mouse sensitivity", 0, 200, 1, () -> options.sensitivity().get() * 200,
 				v -> v.intValue() + "%", v -> set(options.sensitivity(), v / 200.0));
 		slider(Category.CONTROLS, "Scroll sensitivity", 0, 100, 5,
-				options.mouseWheelSensitivity().get() * 100,
+				() -> options.mouseWheelSensitivity().get() * 100,
 				v -> v.intValue() + "%", v -> set(options.mouseWheelSensitivity(), v / 100.0));
 		toggle(Category.CONTROLS, "Invert mouse Y", options.invertMouseY(),
 				v -> set(options.invertMouseY(), v));
@@ -192,17 +200,17 @@ public class SettingsScreen extends Screen {
 		toggle(Category.ACCESSIBILITY, "Dark Mojang background", options.darkMojangStudiosBackground(),
 				v -> set(options.darkMojangStudiosBackground(), v));
 		slider(Category.ACCESSIBILITY, "Screen effect scale", 0, 100, 5,
-				options.screenEffectScale().get() * 100,
+				() -> options.screenEffectScale().get() * 100,
 				v -> v.intValue() + "%", v -> set(options.screenEffectScale(), v / 100.0));
 		slider(Category.ACCESSIBILITY, "FOV effect scale", 0, 100, 5,
-				options.fovEffectScale().get() * 100,
+				() -> options.fovEffectScale().get() * 100,
 				v -> v.intValue() + "%", v -> set(options.fovEffectScale(), v / 100.0));
 		slider(Category.ACCESSIBILITY, "Darkness effect scale", 0, 100, 5,
-				options.darknessEffectScale().get() * 100,
+				() -> options.darknessEffectScale().get() * 100,
 				v -> v.intValue() + "%", v -> set(options.darknessEffectScale(), v / 100.0));
-		slider(Category.ACCESSIBILITY, "Chat opacity", 0, 100, 5, options.chatOpacity().get() * 100,
+		slider(Category.ACCESSIBILITY, "Chat opacity", 0, 100, 5, () -> options.chatOpacity().get() * 100,
 				v -> v.intValue() + "%", v -> set(options.chatOpacity(), v / 100.0));
-		slider(Category.ACCESSIBILITY, "Chat scale", 0, 100, 5, options.chatScale().get() * 100,
+		slider(Category.ACCESSIBILITY, "Chat scale", 0, 100, 5, () -> options.chatScale().get() * 100,
 				v -> v.intValue() + "%", v -> set(options.chatScale(), v / 100.0));
 
 		// Fix up the pause-on-lost-focus row (plain boolean field, not an OptionInstance).
@@ -238,11 +246,15 @@ public class SettingsScreen extends Screen {
 	}
 
 	private void slider(Category cat, String label, double min, double max, double step,
-			double initial, java.util.function.Function<Double, String> formatter,
+			DoubleSupplier initial, java.util.function.Function<Double, String> formatter,
 			Consumer<Double> onChange) {
+		// Read the current option value every time the widget is created.
+		// Capturing it once in buildRows() goes stale: refreshRows() and
+		// rebuildWidgets() recreate widgets, and a captured initial value
+		// would show the old setting after the user changed it.
 		allRows.add(new Row(cat, label,
-				(x, y, w, h) -> new ValueSlider(x, y, w, h, label, min, max, step, initial, formatter,
-						onChange),
+				(x, y, w, h) -> new ValueSlider(x, y, w, h, label, min, max, step,
+						initial.getAsDouble(), formatter, onChange),
 				true));
 	}
 
@@ -257,12 +269,17 @@ public class SettingsScreen extends Screen {
 				(x, y, w, h) -> new ToggleWidget(x + w - 36, y, h, option.get(), onChange), false));
 	}
 
-	private void dropdown(Category cat, String label, List<String> choices, int selected,
-			Consumer<Integer> onSelect) {
+	private void dropdown(Category cat, String label, List<String> choices,
+			IntSupplier selected, Consumer<Integer> onSelect) {
+		// Same stale-capture trap as sliders: the selected index must be
+		// read from the live option at widget creation, not captured in
+		// buildRows(). GUI scale rebuilds widgets right after selecting,
+		// so a captured index showed "Auto" while the scale was already 3.
 		allRows.add(new Row(cat, label, (x, y, w, h) -> {
 			DropdownWidget[] self = new DropdownWidget[1];
 			self[0] = new DropdownWidget(x + w - buttonW(w), y, buttonW(w), h,
-					choices, selected, onSelect, () -> toggleDropdown(self[0]));
+					choices, clamp(selected.getAsInt(), 0, choices.size() - 1),
+					onSelect, () -> toggleDropdown(self[0]));
 			return self[0];
 		}, false));
 	}
@@ -274,7 +291,7 @@ public class SettingsScreen extends Screen {
 		for (T value : values) {
 			choices.add(labelFn.apply(value));
 		}
-		dropdown(cat, label, choices, option.get().ordinal(),
+		dropdown(cat, label, choices, () -> option.get().ordinal(),
 				index -> set(option, values[index]));
 	}
 
