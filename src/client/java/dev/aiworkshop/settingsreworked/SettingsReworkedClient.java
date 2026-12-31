@@ -7,7 +7,7 @@ import org.slf4j.LoggerFactory;
 /**
  * Settings Reworked: a cleaner settings screen for Minecraft.
  * Built by AI Workshop. The vanilla Options screen is intercepted in
- * {@code MinecraftMixin} and replaced with our screen; the vanilla
+ * {@code GuiMixin} and replaced with our screen; the vanilla
  * screen stays reachable through the "Vanilla settings" button.
  */
 public class SettingsReworkedClient implements ClientModInitializer {
