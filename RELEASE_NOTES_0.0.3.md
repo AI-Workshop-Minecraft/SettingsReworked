@@ -11,3 +11,5 @@ The screen drew the blurred background itself, but vanilla 26.4.1 already draws 
 - Fabric API
 
 Replace the 0.0.2 jar with this one. Do not keep both.
+
+Also in 0.0.3: the layout now adapts to GUI scale (including tiny scaled sizes like 213x120 at scale 4, where Done and the GUI scale dropdown stay reachable), and click-to-change options (GUI scale, Particles, Clouds, Narrator) are dropdowns instead of click-to-cycle. Toggles stay toggles, sliders stay sliders.

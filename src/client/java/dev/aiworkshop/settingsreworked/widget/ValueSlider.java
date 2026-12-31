@@ -19,9 +19,9 @@ public class ValueSlider extends AbstractSliderButton {
 	private final Consumer<Double> onChange;
 	private double current;
 
-	public ValueSlider(int x, int y, int width, String label, double min, double max, double step,
+	public ValueSlider(int x, int y, int width, int height, String label, double min, double max, double step,
 			double initial, Function<Double, String> formatter, Consumer<Double> onChange) {
-		super(x, y, width, 20, Component.literal(label), (initial - min) / (max - min));
+		super(x, y, width, height, Component.literal(label), (initial - min) / (max - min));
 		this.min = min;
 		this.max = max;
 		this.step = step;
@@ -39,7 +39,7 @@ public class ValueSlider extends AbstractSliderButton {
 
 	@Override
 	protected void updateMessage() {
-		setMessage(Component.literal(label + ": " + formatter.apply(current)));
+		setMessage(Component.literal(formatter.apply(current)));
 	}
 
 	@Override
@@ -59,8 +59,13 @@ public class ValueSlider extends AbstractSliderButton {
 		graphics.fill(x, y, x + width, y + height, isHovered() ? Theme.CONTROL_HOVER : Theme.CONTROL);
 		int filled = (int) Math.round(value * width);
 		graphics.fill(x, y, x + filled, y + height, Theme.ACCENT_DIM);
-		graphics.fill(x + filled - 1, y, x + filled + 1, y + height, 0xFFFFFFFF);
-		graphics.centeredText(net.minecraft.client.Minecraft.getInstance().font, getMessage(),
-				x + width / 2, y + (height - 8) / 2, Theme.TEXT);
+		int handleX = Math.max(x, Math.min(x + width - 2, x + filled - 1));
+		graphics.fill(handleX, y, handleX + 2, y + height, Theme.TEXT);
+		// Value only (the row label is drawn by the screen), right-aligned
+		// and drawn after the fill so it stays readable.
+		net.minecraft.client.gui.Font font = net.minecraft.client.Minecraft.getInstance().font;
+		String valueText = getMessage().getString();
+		graphics.text(font, valueText, x + width - font.width(valueText) - 6,
+				y + (height - 8) / 2, Theme.TEXT);
 	}
 }

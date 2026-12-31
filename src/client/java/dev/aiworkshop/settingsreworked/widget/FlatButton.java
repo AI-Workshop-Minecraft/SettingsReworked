@@ -52,10 +52,19 @@ public class FlatButton extends AbstractWidget {
 		}
 		Font font = Minecraft.getInstance().font;
 		int textY = y + (height - 8) / 2;
+		String text = getMessage().getString();
+		int maxTextW = width - (alignLeft ? 14 : 8);
+		if (font.width(text) > maxTextW) {
+			int end = text.length();
+			while (end > 0 && font.width(text.substring(0, end) + "...") > maxTextW) {
+				end--;
+			}
+			text = text.substring(0, end) + "...";
+		}
 		if (alignLeft) {
-			graphics.text(font, getMessage(), x + 8, textY, textColor);
+			graphics.text(font, text, x + 8, textY, textColor);
 		} else {
-			graphics.centeredText(font, getMessage(), x + width / 2, textY, textColor);
+			graphics.centeredText(font, text, x + width / 2, textY, textColor);
 		}
 	}
 

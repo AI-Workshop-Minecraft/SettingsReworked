@@ -13,8 +13,8 @@ public class ToggleWidget extends AbstractWidget {
 	private boolean value;
 	private final Consumer<Boolean> onChange;
 
-	public ToggleWidget(int x, int y, boolean initial, Consumer<Boolean> onChange) {
-		super(x, y, 36, 18, Component.literal("Toggle"));
+	public ToggleWidget(int x, int y, int height, boolean initial, Consumer<Boolean> onChange) {
+		super(x, y, 36, height, Component.literal("Toggle"));
 		this.value = initial;
 		this.onChange = onChange;
 	}
@@ -35,9 +35,10 @@ public class ToggleWidget extends AbstractWidget {
 			track = value ? Theme.ACCENT : Theme.CONTROL_HOVER;
 		}
 		graphics.fill(x, y, x + width, y + height, track);
-		int knobSize = height - 4;
-		int knobX = value ? x + width - knobSize - 2 : x + 2;
-		graphics.fill(knobX, y + 2, knobX + knobSize, y + 2 + knobSize, 0xFFFFFFFF);
+		int knobSize = height - 6;
+		int knobX = value ? x + width - knobSize - 3 : x + 3;
+		graphics.fill(knobX, y + 3, knobX + knobSize, y + 3 + knobSize,
+				value ? 0xFFFFFFFF : Theme.TEXT_DIM);
 	}
 
 	@Override
