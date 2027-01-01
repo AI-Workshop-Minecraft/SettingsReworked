@@ -7,7 +7,7 @@ Built with AI by [AI Workshop](https://modrinth.com/organization/ai-workshop).
 We make mods, plugins and packs with AI to prove a point: AI code is not the
 problem, bad prompts are.
 
-## Features (0.0.5)
+## Features (0.0.6)
 
 - Sidebar categories: General, Video, Audio, Controls, Keybinds, Accessibility
 - Live search across every setting and keybind
@@ -22,6 +22,9 @@ problem, bad prompts are.
   highlighted, click applies immediately; vanilla language screen is
   replaced wherever it opens, Font settings reachable from the picker
 - Resource pack screen reachable from General
+- Dark loading screen in the same theme: charcoal background and green
+  progress bar instead of the red Mojang splash (logo unchanged), on
+  initial load and every resource reload
 - Vanilla settings screen stays one click away
 
 ## Requirements

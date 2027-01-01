@@ -2,6 +2,12 @@
 	"required": true,
 	"package": "dev.aiworkshop.settingsreworked.mixin",
 	"compatibilityLevel": "JAVA_25",
-	"client": ["GuiMixin", "OptionsSubScreenAccessor"],
-	"injectors": { "defaultRequire": 1 }
+	"client": [
+		"GuiMixin",
+		"OptionsSubScreenAccessor",
+		"LoadingOverlayMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
 }
