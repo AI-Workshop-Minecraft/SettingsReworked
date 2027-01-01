@@ -2,12 +2,14 @@ package dev.aiworkshop.settingsreworked.mixin;
 
 import dev.aiworkshop.settingsreworked.SettingsReworkedClient;
 import dev.aiworkshop.settingsreworked.screen.LanguageScreen;
+import dev.aiworkshop.settingsreworked.screen.ResourcePackScreen;
 import dev.aiworkshop.settingsreworked.screen.SettingsScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.options.LanguageSelectScreen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
+import net.minecraft.client.gui.screens.packs.PackSelectionScreen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
@@ -44,6 +46,22 @@ public abstract class GuiMixin {
 			SettingsReworkedClient.LOGGER.info(
 					"Replacing vanilla Language screen with Settings Reworked");
 			return new LanguageScreen(parent, Minecraft.getInstance().options);
+		}
+		if (screen instanceof PackSelectionScreen packScreen) {
+			// Vanilla resource pack screen opened from elsewhere (e.g.
+			// the vanilla Options screen): swap in the themed screen
+			// with the same repository, apply callback and pack folder.
+			// The callback returns to the previous screen on Done.
+			PackSelectionScreenAccessor screenAccess =
+					(PackSelectionScreenAccessor) packScreen;
+			PackSelectionModelAccessor modelAccess = (PackSelectionModelAccessor)
+					(Object) screenAccess.settingsReworked$getModel();
+			SettingsReworkedClient.LOGGER.info(
+					"Replacing vanilla Resource packs screen with Settings Reworked");
+			return new ResourcePackScreen(
+					modelAccess.settingsReworked$getRepository(),
+					modelAccess.settingsReworked$getOutput(),
+					screenAccess.settingsReworked$getPackDir());
 		}
 		return screen;
 	}

@@ -24,7 +24,6 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
-import net.minecraft.client.gui.screens.packs.PackSelectionScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
@@ -325,14 +324,13 @@ public class SettingsScreen extends Screen {
 
 	private void openResourcePacks() {
 		Path packDir = minecraft.gameDirectory.toPath().resolve("resourcepacks");
-		minecraft.setScreenAndShow(new PackSelectionScreen(
+		minecraft.setScreenAndShow(new ResourcePackScreen(
 				minecraft.getResourcePackRepository(),
 				repository -> {
 					options.updateResourcePacks(repository);
 					minecraft.setScreenAndShow(this);
 				},
-				packDir,
-				Component.literal("Resource packs")));
+				packDir));
 	}
 
 	private static int clamp(int value, int min, int max) {
