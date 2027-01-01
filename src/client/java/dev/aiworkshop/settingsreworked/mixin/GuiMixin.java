@@ -1,10 +1,12 @@
 package dev.aiworkshop.settingsreworked.mixin;
 
 import dev.aiworkshop.settingsreworked.SettingsReworkedClient;
+import dev.aiworkshop.settingsreworked.screen.LanguageScreen;
 import dev.aiworkshop.settingsreworked.screen.SettingsScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.options.LanguageSelectScreen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -32,6 +34,16 @@ public abstract class GuiMixin {
 			}
 			SettingsReworkedClient.LOGGER.info("Replacing vanilla Options screen with Settings Reworked");
 			return new SettingsScreen(optionsScreen.getLastScreen(), Minecraft.getInstance().options);
+		}
+		if (screen instanceof LanguageSelectScreen languageScreen) {
+			// Vanilla language picker opened from elsewhere (e.g. the
+			// vanilla Options screen): swap in the themed picker,
+			// keeping the screen the player came from as parent.
+			Screen parent = ((OptionsSubScreenAccessor) languageScreen)
+					.settingsReworked$getLastScreen();
+			SettingsReworkedClient.LOGGER.info(
+					"Replacing vanilla Language screen with Settings Reworked");
+			return new LanguageScreen(parent, Minecraft.getInstance().options);
 		}
 		return screen;
 	}

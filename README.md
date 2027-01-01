@@ -7,7 +7,7 @@ Built with AI by [AI Workshop](https://modrinth.com/organization/ai-workshop).
 We make mods, plugins and packs with AI to prove a point: AI code is not the
 problem, bad prompts are.
 
-## Features (0.0.4)
+## Features (0.0.5)
 
 - Sidebar categories: General, Video, Audio, Controls, Keybinds, Accessibility
 - Live search across every setting and keybind
@@ -18,7 +18,10 @@ problem, bad prompts are.
 - Sliders show exact values (chunks, percent, FPS)
 - Keybinds page: click to rebind (keyboard or mouse), Esc cancels,
   Delete unbinds, per-key reset, conflicts highlighted red
-- Language and resource pack screens reachable from General
+- Themed language picker: search by name or code, current language
+  highlighted, click applies immediately; vanilla language screen is
+  replaced wherever it opens, Font settings reachable from the picker
+- Resource pack screen reachable from General
 - Vanilla settings screen stays one click away
 
 ## Requirements

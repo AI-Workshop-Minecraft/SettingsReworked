@@ -23,7 +23,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.options.LanguageSelectScreen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
 import net.minecraft.client.gui.screens.packs.PackSelectionScreen;
 import net.minecraft.client.input.KeyEvent;
@@ -116,7 +115,7 @@ public class SettingsScreen extends Screen {
 					rebuildWidgets();
 				});
 		action(Category.GENERAL, "Language", "Open", () -> minecraft.setScreenAndShow(
-				new LanguageSelectScreen(this, options, minecraft.getLanguageManager())));
+				new LanguageScreen(this, options)));
 		action(Category.GENERAL, "Resource packs", "Open", this::openResourcePacks);
 		toggle(Category.GENERAL, "Fullscreen", options.fullscreen(), v -> {
 			set(options.fullscreen(), v);
